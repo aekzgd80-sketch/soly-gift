@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy birthday Soly! ♥️♥️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 180, 216, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(0, 119, 182, 0.42), transparent 50%),
+        linear-gradient(145deg, #04080f 0%, #061a2b 45%, #005f73 100%);
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      padding: 38px 24px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(10, 18, 28, 0.92), rgba(0, 53, 84, 0.86));
+      backdrop-filter: blur(12px);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(144, 224, 239, 0.25);
+      border: 1px solid rgba(0, 180, 216, 0.35);
+    }
+
+    .cake {
+      font-size: 64px;
+      margin-bottom: 10px;
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .name {
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 18px rgba(0, 180, 216, 0.55);
+    }
+
+    p {
+      color: #caf0f8;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    button {
+      border: 1px solid rgba(144, 224, 239, 0.45);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0077b6, #0a1118);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(0, 180, 216, 0.35);
+    }
+
+    .box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(6, 13, 20, 0.9), rgba(0, 119, 182, 0.32));
+      color: #e0fbfc;
+      font-weight: 700;
+      line-height: 1.9;
+      border: 1px solid rgba(144, 224, 239, 0.35);
+      font-size: 17px;
+    }
+
+    .dot {
+      position: fixed;
+      top: -12px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="cake">🎂🌊</div>
+    <div class="name">Soly</div>
+    <p>Happy birthday Soly! ♥️♥️</p>
+    <button onclick="openGift()">افتحي المفاجأة ✨</button>
+    <div class="box" id="box">
+      🌊 كل سنة وانت طيبة يا سولى وعقبال ميت سنة وانتى كويسة ومعانا ومتزعليش منى لو كنت عملت حاجة قبل دخول السنة الجديدة ♥️♥️
+    </div>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById("box").style.display = "block";
+      const colors = ["#ffffff", "#90e0ef", "#00b4d8", "#0077b6", "#111827"];
+
+      for (let k = 0; k < 50; k++) {
+        const dot = document.createElement("i");
+        dot.className = "dot";
+        const size = 6 + Math.random() * 9;
+        dot.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;background:${colors[k % colors.length]};animation-duration:${2.2 + Math.random() * 2}s`;
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 4500);
+      }
+    }
+  </script>
+</body>
+</html>
