@@ -13,20 +13,78 @@
     }
 
     body {
+      position: relative;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 20% 20%, rgba(0, 180, 216, 0.45), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(0, 119, 182, 0.42), transparent 50%),
-        linear-gradient(145deg, #04080f 0%, #061a2b 45%, #005f73 100%);
-      padding: 20px;
+        radial-gradient(circle at 20% 15%, rgba(0, 180, 216, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(0, 119, 182, 0.38), transparent 50%),
+        linear-gradient(155deg, #030912 0%, #051c2e 50%, #004e64 100%);
+      padding: 24px 18px;
       text-align: center;
       overflow-x: clip;
     }
 
+    /* أمواج الخلفية (فوق وتحت) */
+    .waves-layer {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 185px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .waves-top {
+      top: 0;
+      transform: scaleY(-1);
+      opacity: 0.42;
+    }
+
+    .waves-bottom {
+      bottom: 0;
+      opacity: 0.52;
+    }
+
+    .wave {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+      background-repeat: repeat-x;
+      background-position: 0 bottom;
+      background-size: 600px 185px;
+    }
+
+    .wave-back {
+      opacity: 0.45;
+      animation: waveSlide 18s linear infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 185'%3E%3Cpath fill='%2348cae4' d='M0,92 C180,38 360,152 600,98 C840,44 1020,146 1200,92 L1200,185 L0,185 Z'/%3E%3C/svg%3E");
+    }
+
+    .wave-front {
+      opacity: 0.72;
+      animation: waveSlideReverse 11s linear infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 185'%3E%3Cpath fill='%2390e0ef' d='M0,118 C210,72 390,168 600,116 C810,64 990,162 1200,118 L1200,185 L0,185 Z'/%3E%3C/svg%3E");
+    }
+
+    @keyframes waveSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes waveSlideReverse {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
     .screen {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 420px;
       transition: opacity 0.45s ease, transform 0.45s ease;
@@ -40,9 +98,10 @@
     .cake-stage {
       padding: 40px 20px 36px;
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(10, 18, 28, 0.94), rgba(0, 53, 84, 0.88));
-      border: 1px solid rgba(0, 180, 216, 0.35);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(160deg, rgba(6, 22, 36, 0.92), rgba(0, 53, 84, 0.86));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(144, 224, 239, 0.28);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58);
     }
 
     .cake-box {
@@ -58,7 +117,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* صف الـ 7 شمعات المغروسين جوه سطح الكيكة */
     .candles-row {
       position: relative;
       z-index: 4;
@@ -139,7 +197,6 @@
       100% { opacity: 0; transform: translateY(-28px) scale(1.7); }
     }
 
-    /* جسم الكيكة المرسوم */
     .cake-top {
       position: relative;
       z-index: 2;
@@ -162,7 +219,6 @@
       overflow: hidden;
     }
 
-    /* تسييل الكريمة على حواف الكيكة */
     .icing-drips {
       position: absolute;
       top: 0;
@@ -226,7 +282,7 @@
       width: 100%;
       padding: 36px 22px 28px;
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(10, 18, 28, 0.92), rgba(0, 53, 84, 0.86));
+      background: linear-gradient(160deg, rgba(6, 22, 36, 0.92), rgba(0, 53, 84, 0.86));
       backdrop-filter: blur(12px);
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(144, 224, 239, 0.25);
       border: 1px solid rgba(0, 180, 216, 0.35);
@@ -426,6 +482,16 @@
   </style>
 </head>
 <body>
+  <div class="waves-layer waves-top" aria-hidden="true">
+    <div class="wave wave-back"></div>
+    <div class="wave wave-front"></div>
+  </div>
+
+  <div class="waves-layer waves-bottom" aria-hidden="true">
+    <div class="wave wave-back"></div>
+    <div class="wave wave-front"></div>
+  </div>
+
   <!-- شاشة الكيكة والـ 7 شمعات -->
   <div class="screen cake-stage" id="cakeScreen">
     <div class="cake-box">
