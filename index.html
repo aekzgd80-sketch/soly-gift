@@ -37,9 +37,184 @@
       backdrop-filter: blur(12px);
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(144, 224, 239, 0.25);
       border: 1px solid rgba(0, 180, 216, 0.35);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .cake {
+    .page-hidden {
+      display: none !important;
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    /* ================= الصفحة الأولى: التورتة والـ 7 شمعات ================= */
+    .p1-title {
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 18px rgba(0, 180, 216, 0.55);
+    }
+
+    .p1-sub {
+      color: #caf0f8;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 26px;
+      line-height: 1.7;
+    }
+
+    .counter {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(0, 180, 216, 0.18);
+      border: 1px solid rgba(144, 224, 239, 0.35);
+      color: #90e0ef;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cake-wrap {
+      position: relative;
+      width: 260px;
+      margin: 34px auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 46px;
+      border-radius: 4px 4px 0 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 5px,
+        #48cae4 5px,
+        #48cae4 10px
+      );
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .candle:active {
+      transform: scale(0.92);
+    }
+
+    .wick {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 2px;
+      height: 7px;
+      background: #1e293b;
+      transform: translateX(-50%);
+    }
+
+    .flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 14px;
+      height: 22px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff7ae 0%, #ffb703 55%, #fb8500 100%);
+      box-shadow: 0 0 14px #ffb703, 0 0 24px rgba(251, 133, 0, 0.7);
+      animation: flicker 0.25s infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    .candle.out .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      pointer-events: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.75);
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle.out .smoke {
+      animation: smokeUp 0.9s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.8; transform: translateX(-50%) translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateX(-30%) translateY(-34px) scale(2.1); }
+    }
+
+    /* جسم التورتة */
+    .cake-top {
+      position: relative;
+      width: 210px;
+      height: 22px;
+      background: #e0fbfc;
+      border-radius: 14px 14px 6px 6px;
+      z-index: 2;
+      box-shadow: inset 0 -4px 8px rgba(0, 119, 182, 0.2);
+    }
+
+    .cake-layer-1 {
+      width: 204px;
+      height: 44px;
+      background: linear-gradient(180deg, #0096c7, #0077b6);
+      border-radius: 0 0 8px 8px;
+      box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .cake-layer-2 {
+      width: 236px;
+      height: 54px;
+      background: linear-gradient(180deg, #0077b6, #023e8a);
+      border-radius: 10px 10px 14px 14px;
+      margin-top: -4px;
+      border-top: 6px solid #90e0ef;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .cake-plate {
+      width: 264px;
+      height: 12px;
+      background: linear-gradient(90deg, #94a3b8, #f8fafc, #94a3b8);
+      border-radius: 999px;
+      margin-top: 2px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ================= الصفحة الثانية: الهدية ================= */
+    .cake-emoji {
       font-size: 56px;
       margin-bottom: 8px;
       animation: float 2.4s ease-in-out infinite;
@@ -66,7 +241,6 @@
       font-weight: 600;
     }
 
-    /* منطقة الصندوق */
     .gift-stage {
       position: relative;
       width: 180px;
@@ -95,7 +269,6 @@
       overflow: hidden;
     }
 
-    /* الكارت اللي بيطلع من الصندوق */
     .letter-preview {
       position: absolute;
       bottom: 24px;
@@ -129,7 +302,6 @@
       transform: translateX(-50%) translateY(-68px) scale(1.04);
     }
 
-    /* جسم الصندوق */
     .gift-base {
       position: relative;
       width: 150px;
@@ -141,7 +313,6 @@
       overflow: hidden;
     }
 
-    /* الشريط الدهبي الرأسي */
     .gift-base::before {
       content: "";
       position: absolute;
@@ -154,7 +325,6 @@
       box-shadow: 0 0 10px rgba(249, 231, 159, 0.35);
     }
 
-    /* غطاء الصندوق */
     .gift-lid {
       position: absolute;
       bottom: 94px;
@@ -181,7 +351,6 @@
       background: linear-gradient(90deg, #d4af37, #f9e79f, #d4af37);
     }
 
-    /* الفيونكة الدهبي */
     .bow {
       position: absolute;
       top: -22px;
@@ -207,131 +376,4 @@
 
     .bow span:last-child {
       right: 0;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-22deg);
-    }
-
-    /* حركة الغطاء لما يفتح */
-    .gift-stage.opened .gift-lid {
-      transform: translateX(-85%) translateY(-95px) rotate(-28deg);
-      opacity: 0;
-    }
-
-    /* اهتزاز خفيف قبل الفتح */
-    .gift-stage:not(.opened):hover {
-      animation: wiggle 0.5s ease-in-out infinite;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-3deg); }
-      75% { transform: rotate(3deg); }
-    }
-
-    /* الكارت الكامل اللي بيظهر بعد خروج الورقة */
-    .box {
-      margin-top: 10px;
-      padding: 0 16px;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #e0fbfc, #caf0f8);
-      color: #06283d;
-      font-weight: 700;
-      line-height: 1.9;
-      font-size: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      transform: translateY(20px) scale(0.95);
-      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .box.show {
-      padding: 20px 16px;
-      max-height: 600px;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .box-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #0077b6;
-      margin-bottom: 8px;
-    }
-
-    .dot {
-      position: fixed;
-      top: -12px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 10;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="cake">🎂🌊</div>
-    <div class="name">🌹Soly🌹</div>
-    <p class="subtitle" dir="ltr">♥️❤️ Happy birthday Soly ♥️❤️</p>
-
-    <!-- صندوق الهدية التفاعلي -->
-    <div class="gift-stage" id="giftBox" onclick="openGift()">
-      <div class="letter-preview"></div>
-      <div class="gift-lid">
-        <div class="bow">
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-      <div class="gift-base"></div>
-    </div>
-    <div class="hint">اضغطي على الصندوق عشان تفتحيه ✨🎁</div>
-
-    <!-- الرسالة الكاملة -->
-    <div class="box" id="box">
-      <div class="box-title">سولي...</div>
-      كل سنة وانت طيبة يا سولى🎂🎉🎉🥳🥳❤️❤️ وعقبال ميت سنة وانتى كويسة ومعانا❤️🌹 ومتزعليش مني وحقك عليا بجد على أي حاجة أنا عملتها قبل كده فاكرها أو لأ❤️ قبل دخول السنة الجديدة و يارب تبقى سنة جديدة وحلوا عليكى و تحققي اللي نفسك فيه وكمان تحققي اللي محصلش في 2026 و <span dir="ltr">Happy new year</span> مقدماً لدخولنا 2027 <span style="white-space:nowrap">❤️❤️</span>
-    </div>
-  </div>
-
-  <script>
-    let isOpened = false;
-
-    function openGift() {
-      if (isOpened) return;
-      isOpened = true;
-
-      const gift = document.getElementById("giftBox");
-      const box = document.getElementById("box");
-
-      // فتح الغطاء وخروج الورقة
-      gift.classList.add("opened");
-
-      // ظهور كارت الرسالة الكامل بعد ما الورقة تبدأ تطلع
-      setTimeout(() => {
-        box.classList.add("show");
-      }, 450);
-
-      // إطلاق الكونفيتي
-      const colors = ["#ffffff", "#90e0ef", "#00b4d8", "#f4d03f", "#0077b6"];
-      for (let k = 0; k < 60; k++) {
-        const dot = document.createElement("i");
-        dot.className = "dot";
-        const size = 6 + Math.random() * 9;
-        dot.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;background:${colors[k % colors.length]};animation-duration:${2.2 + Math.random() * 2}s`;
-        document.body.appendChild(dot);
-        setTimeout(() => dot.remove(), 4500);
-      }
-    }
-  </script>
-</body>
-</html>
+      border-radius: 50% 50% 50% 
